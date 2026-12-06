@@ -66,7 +66,7 @@ function update_json_files(m, the_input, num_chains, fname_part="data")
         for i in 1:num_chains
             open(m.output_base*"_$(fname_part)_$i.json", "w") do f
             seekstart(f)
-            JSON.print(f, input)
+            JSON.json(f, input; allownan=true)
         end
         append!(m_field, [m.output_base*"_$(fname_part)_$i.json"])
     end
@@ -75,7 +75,7 @@ function update_json_files(m, the_input, num_chains, fname_part="data")
             for (i, d) in enumerate(input)
                 open(m.output_base*"_$(fname_part)_$i.json", "w") do f
                     seekstart(f)
-                    JSON.print(f, d)
+                    JSON.json(f, d; allownan=true)
             end
             append!(m_field, [m.output_base*"_$(fname_part)_$i.json"])
         end
@@ -85,7 +85,7 @@ function update_json_files(m, the_input, num_chains, fname_part="data")
         for i in 1:num_chains
             open(m.output_base*"_$(fname_part)_$i.json", "w") do f
                 seekstart(f)
-                JSON.print(f, input[1])
+                JSON.json(f, input[1]; allownan=true)
             end
             append!(m_field, [m.output_base*"_$(fname_part)_$i.json"])
         end
