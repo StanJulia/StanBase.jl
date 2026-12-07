@@ -1,3 +1,20 @@
+# TagBot creates the Git tag and GitHub release after a new version is
+# registered in the General registry.
+#
+# It pushes tags over SSH using a deploy key, because GITHUB_TOKEN cannot push
+# a tag whose commit changes files under .github/workflows/.
+#
+# Deploy key setup (repo admin; repeat if TagBot fails with
+# "Permission denied (publickey)"):
+#   1. ssh-keygen -t ed25519 -N "" -C "TagBot StanBase.jl" -f tagbot_key
+#   2. Settings -> Deploy keys -> Add deploy key: paste tagbot_key.pub and
+#      tick "Allow write access".
+#   3. Settings -> Secrets and variables -> Actions: set DOCUMENTER_KEY to
+#      the contents of tagbot_key (the private key).
+#   4. Delete both key files locally, then run this workflow from the
+#      Actions tab (workflow_dispatch) to create any missing tags/releases.
+#
+# See https://github.com/JuliaRegistries/TagBot#ssh-deploy-key
 name: TagBot
 on:
   issue_comment:
