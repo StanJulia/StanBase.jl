@@ -1,5 +1,9 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+StanBase = "d0ee94f6-a23d-54aa-bbe9-7f572d6da7f5"
+
+[sources]
+StanBase = {path = ".."}
 
 [compat]
-Documenter = "~0.22"
+Documenter = "1"
