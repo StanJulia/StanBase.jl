@@ -1,6 +1,6 @@
 name = "StanBase"
 uuid = "d0ee94f6-a23d-54aa-bbe9-7f572d6da7f5"
-version = "4.14.1"
+version = "4.14.2"
 authors = ["Rob J Goedman <goedman@mac.com>"]
 
 [deps]
